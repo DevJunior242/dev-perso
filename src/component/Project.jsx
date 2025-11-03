@@ -74,8 +74,7 @@ export default function Project() {
         position: "relative",
         overflow: "hidden",
         mx: { xs: 1, md: 10 },
-        border: `1px solid ${colors.gray[300]}`,
-        borderRadius: 2,
+        
       }}
     >
       <Typography

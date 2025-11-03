@@ -17,12 +17,15 @@ export default function About() {
         position: "relative",
         overflow: "hidden",
         mx: { xs: 1, md: 10 },
-        border: `1px solid ${colors.gray[300]}`,
-        borderRadius: 2,
       }}
     >
       <Box
-        sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          mt: { xs: 10, md: 0 },
+        }}
       >
         <motion.img
           src="https://dev-portfolio-kappa-seven.vercel.app/avatar.png"
@@ -38,7 +41,7 @@ export default function About() {
         />
 
         <Typography variant="body1" lineHeight={1.8} sx={{ ml: 2 }}>
-          Bonjour 👋 Je m'appelle <b>Dev Junior</b>, un développeur web
+          Bonjour 👋 Je m'appelle <b>Elisé Yonli</b>, un développeur web
           <b> full-stack </b>passionné basé au Burkina Faso. Je conçois et
           développe des applications web modernes, performantes et intuitives
           avec les technologies que j’aime :<b>Laravel, React, Tailwind CSS</b>{" "}
@@ -49,7 +52,7 @@ export default function About() {
           Mon objectif est de transformer des idées en solutions digitales
           efficaces, tout en offrant une expérience utilisateur fluide et un
           code propre. Je m'intéresse aussi à l’intégration de paiements
-          (CinetPay, Stripe, PayPal) et à l’automatisation via des API.
+          (Paydunya, Stripe, PayPal) et à l’automatisation via des API.
           <br />
           <Divider />
           <br />
@@ -58,15 +61,6 @@ export default function About() {
           connaissances avec d’autres développeurs.
         </Typography>
       </Box>
-      <Button
-        variant="contained"
-        color="primary"
-        component={Link}
-        to="/projects"
-        sx={{ mt: 2, fontSize: "1.1rem", px: 4 }}
-      >
-        Projetcs
-      </Button>
     </Box>
   );
 }

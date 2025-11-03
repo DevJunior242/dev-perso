@@ -25,8 +25,6 @@ export default function Contact() {
         position: "relative",
         overflow: "hidden",
         mx: { xs: 1, md: 10 },
-        border: `1px solid ${colors.gray[300]}`,
-        borderRadius: 2,
       }}
     >
       <Box
@@ -36,7 +34,7 @@ export default function Contact() {
           variant="h1"
           component={"h1"}
           fontWeight="bold"
-          sx={{ mb: 3 }}
+          sx={{ mb: 3, fontSize: { xs: 20, md: 50 } }}
         >
           Contactez-moi
         </Typography>
@@ -103,7 +101,7 @@ export default function Contact() {
           <GitHub />
         </motion.a>
         <motion.a
-          href="https://github.com/DevJunior242"
+          href="https://web.facebook.com/?_rdc=1&_rdr"
           target="_blank"
           style={{
             backgroundColor: colors.indigo[500],
@@ -122,7 +120,7 @@ export default function Contact() {
           <Facebook />
         </motion.a>{" "}
         <motion.a
-          href="https://github.com/DevJunior242"
+          href="https://www.linkedin.com/in/dev-junior-905162352/"
           target="_blank"
           style={{
             backgroundColor: colors.indigo[500],
@@ -139,75 +137,8 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
         >
           <LinkedIn />
-          <motion.a />
         </motion.a>{" "}
-        <motion.a
-          href="https://github.com/DevJunior242"
-          target="_blank"
-          style={{
-            backgroundColor: colors.indigo[500],
-            color: "white",
-            padding: "10px 20px",
-            border: `1px solid ${colors.gray[10]}`,
-            borderRadius: 10,
-            boxShadow: 2,
-          }}
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -50 }}
-          whileHover={{ scale: 1.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Twitter />
-        </motion.a>
-        <motion.a
-          href="https://github.com/DevJunior242"
-          target="_blank"
-          style={{
-            backgroundColor: colors.indigo[500],
-            color: "white",
-            padding: "10px 20px",
-            border: `1px solid ${colors.gray[10]}`,
-            borderRadius: 10,
-            boxShadow: 2,
-          }}
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -50 }}
-          whileHover={{ scale: 1.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Instagram />
-        </motion.a>
-        <motion.a
-          href="https://github.com/DevJunior242"
-          target="_blank"
-          style={{
-            backgroundColor: colors.indigo[500],
-            color: "white",
-            padding: "10px 20px",
-            border: `1px solid ${colors.gray[10]}`,
-            borderRadius: 10,
-            boxShadow: 2,
-          }}
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -50 }}
-          whileHover={{ scale: 1.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <WhatsApp />
-        </motion.a>
       </Box>
-      <Button
-        variant="contained"
-        color="primary"
-        component={Link}
-        to="/"
-        sx={{ mt: 2, fontSize: "1.1rem", px: 4 }}
-      >
-        BACK
-      </Button>
     </Box>
   );
 }

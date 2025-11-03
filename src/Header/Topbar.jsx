@@ -2,9 +2,7 @@ import { useContext, useState } from "react";
 import { ColorModeContext, tokens } from "../theme";
 import {
   Box,
-  Divider,
   IconButton,
-  InputBase,
   List,
   ListItem,
   Typography,
@@ -12,19 +10,21 @@ import {
   Button,
   Menu,
   MenuItem,
-
-
 } from "@mui/material";
- import { DarkModeOutlined, LightModeOutlined, Menu as MenuIcon } from "@mui/icons-material";
+import {
+  DarkModeOutlined,
+  LightModeOutlined,
+  Menu as MenuIcon,
+} from "@mui/icons-material";
 import { Link, NavLink } from "react-router-dom";
 import { color } from "motion";
 
 const items = [
-  { title: "DIAPKA", href: "/" },
-  { title: "About", href: "/about" },
-  { title: "projects", href: "/projects" },
-  { title: "Skills", href: "/skills" },
-  { title: "Contact", href: "/contact" },
+  { title: "DIAPKA", id: "diapka" },
+  { title: "About", id: "about" },
+  { title: "projects", id: "projects" },
+  { title: "Skills", id: "skills" },
+  { title: "Contact", id: "contact" },
 ];
 
 function Topbar() {
@@ -35,6 +35,14 @@ function Topbar() {
 
   const handleClick = () => setOpen(!open);
   const handleClose = () => setOpen(false);
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+    handleClose();
+  };
+
   return (
     <Box
       sx={{
@@ -69,17 +77,16 @@ function Topbar() {
                 },
               }}
             >
-              <NavLink
-                to={item.href}
-                style={({ isActive }) => ({
-                  color: isActive ? colors.indigo[400] : colors.zinc[100],
-                  textDecoration: "none",
-                  transition: "0.3s",
-                })}
+              <Button
+                onClick={() => scrollToSection(item.id)}
+                sx={{
+                  color: colors.zinc[100],
+                  textTransform: "none",
+                  "&:hover": { color: colors.indigo[400] },
+                }}
               >
                 {item.title}
-                <Divider sx={{ color: colors.indigo[400] }} />
-              </NavLink>
+              </Button>
             </ListItem>
           ))}
         </List>
@@ -121,7 +128,7 @@ function Topbar() {
                 height: "100%",
                 maxHeight: "100vh",
                 maxWidth: "100vw",
-                backgroundColor: "#F5F5F5",
+                backgroundColor: "background.default",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
@@ -138,20 +145,15 @@ function Topbar() {
             </Button>
             {items.map((item) => (
               <MenuItem
-                key={item.name}
-                sx={{ width: "auto" }}
-                onClick={handleClose}
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                sx={{
+                  color: colors.zinc[100],
+                  textTransform: "none",
+                  "&:hover": { color: colors.indigo[400] },
+                }}
               >
-                <NavLink
-                  to={item.href}
-                  style={({ isActive }) => ({
-                    "&:hover": { color: "#0606CF" },
-                    color: isActive ? "#FD1D1D" : "#141499",
-                    textDecoration: isActive ? "underline" : "none",
-                  })}
-                >
-                  {item.title}
-                </NavLink>
+                {item.title}
               </MenuItem>
             ))}
           </Menu>

@@ -70,15 +70,14 @@ export default function Skills() {
         position: "relative",
         overflow: "hidden",
         mx: { xs: 1, md: 10 },
-        border: `1px solid ${colors.gray[300]}`,
-        borderRadius: 2,
+        
       }}
     >
       <Typography
         variant="h1"
         component={"h1"}
         fontWeight="bold"
-        sx={{ mb: 3 }}
+        sx={{ mb: 3, fontSize: { xs: 20, md: 50 } }}
       >
         Mes compétences
       </Typography>
@@ -95,7 +94,8 @@ export default function Skills() {
               borderRadius: 2,
               overflow: "hidden",
             }}
-            size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+            item
+            size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
             key={i}
           >
             <motion.img
